@@ -1,5 +1,5 @@
 # Brandon Walters
-### Secure AI Systems Engineer | AI Security & Mission Systems
+### Applied AI Engineer | Secure AI Systems & Model Evaluation
 
 Building secure, reliable AI systems for mission and enterprise environments. **Active Clearance.**
 
@@ -11,7 +11,7 @@ I combine hands-on AI/ML engineering with 20+ years across cybersecurity, intell
 ![PMP](https://img.shields.io/badge/PMI-PMP%C2%AE-3E6B8A)
 ![SecurityX](https://img.shields.io/badge/CompTIA-SecurityX-3E6B8A)
 
-**Selected results:** 100% grounded-answer rate on a 120-prompt RAG evaluation with 98.3% retrieval coverage and 89.2% escalation appropriateness · macro-F1 0.760 vs. 0.042 majority-class baseline on a nine-class NLP service · Spark LinearSVC training in ~3 minutes versus ~43 minutes for nonlinear RBF SVM with a substantial minority-recall tradeoff · 91.86% test accuracy across controlled CNN architecture experiments.
+**Selected results:** 100% citation-ID validity among returned answers on a reported 120-prompt RAG evaluation with 98.3% retrieval presence (legacy coverage metric) and 89.2% escalation appropriateness · macro-F1 0.760 vs. 0.042 majority-class baseline on a nine-class NLP service · Spark LinearSVC training in ~3 minutes versus ~43 minutes for nonlinear RBF SVM with a substantial minority-recall tradeoff · 91.86% test accuracy across controlled CNN architecture experiments.
 
 ## Engineering focus
 - **AI / LLM Engineering:** RAG, hybrid retrieval, FAISS, citation grounding, safe escalation, Hugging Face Transformers, PEFT/LoRA/QLoRA, instruction tuning, sentence embeddings, NLP, and model evaluation
@@ -24,8 +24,8 @@ I combine hands-on AI/ML engineering with 20+ years across cybersecurity, intell
 
 | Repo | Engineering signal |
 |---|---|
-| [rag-capstone-qa](https://github.com/brandonwaltersai/rag-capstone-qa) | Retrieval-grounded QA with hybrid retrieval, hard citation validation, pre-generation safety escalation, structured human handoff, and reproducible evaluation — 100% grounded-answer rate, 98.3% retrieval coverage, 89.2% escalation appropriateness, 2.00s mean / 3.01s p95 latency |
-| [ai-service-delivery](https://github.com/brandonwaltersai/ai-service-delivery) | Nine-class complaint-triage service on public CFPB data, served through FastAPI with Docker, tests, PII handling, model governance, and low-confidence human review — macro-F1 0.760 vs. 0.042 baseline |
+| [rag-capstone-qa](https://github.com/brandonwaltersai/rag-capstone-qa) | Retrieval-grounded QA with hybrid retrieval, hard citation validation, pre-generation safety escalation, structured human handoff, and reproducible evaluation — 100% citation-ID validity, 98.3% retrieval presence (historical evaluation), 89.2% escalation appropriateness, 2.00s mean / 3.01s p95 latency |
+| [ai-service-delivery](https://github.com/brandonwaltersai/ai-service-delivery) | Nine-class complaint-triage service on public CFPB data, served through FastAPI with Docker, tests, upstream-redacted source data, model governance, and low-confidence human review — macro-F1 0.760 vs. 0.042 baseline |
 | [distributed-ml-svm-benchmark](https://github.com/brandonwaltersai/distributed-ml-svm-benchmark) | Spark MLlib LinearSVC versus nonlinear RBF SVM under class imbalance — ~3 min versus ~43 min training, exposing the tradeoff between distributed speed/raw accuracy and minority-class recall/balanced accuracy |
 | [zero-shot-reliability](https://github.com/brandonwaltersai/zero-shot-reliability) | CLIP label-set sensitivity, confidence-gap/entropy analysis, and confident failure modes that simple threshold guardrails do not reliably catch |
 | [deep-learning-computer-vision](https://github.com/brandonwaltersai/deep-learning-computer-vision) | Controlled CNN architecture experiments plus a DCGAN trained from scratch on Fashion-MNIST — 91.86% best test accuracy with generated samples, loss curves, and limitations documented |
@@ -65,7 +65,7 @@ The distinction matters: containerization, CUDA/GPU exercises, open-source-model
 
 ## Design philosophy
 
-The common thread across my AI work is **safe failure over confident failure**. Unsupported RAG answers are blocked by code-level citation checks, low-confidence classifier decisions are routed to human review, and evaluation artifacts document where systems are weak rather than hiding failure modes behind aggregate metrics.
+The common thread across my AI work is **safe failure over confident failure**. Unsupported RAG answers with missing or invalid citation IDs are blocked by code-level checks, low-confidence classifier decisions are routed to human review, and evaluation artifacts document where systems are weak rather than hiding failure modes behind aggregate metrics.
 
 I care about the full path from **data → model → API → container → GPU/inference → orchestration → monitoring → security → operational use**.
 
