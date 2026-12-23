@@ -11,7 +11,7 @@ I combine hands-on AI/ML engineering with 20+ years across cybersecurity, intell
 ![PMP](https://img.shields.io/badge/PMI-PMP%C2%AE-3E6B8A)
 ![SecurityX](https://img.shields.io/badge/CompTIA-SecurityX-3E6B8A)
 
-**Selected results:** 100% citation-ID validity among returned answers on a reported 120-prompt RAG evaluation with 98.3% retrieval presence (legacy coverage metric) and 89.2% escalation appropriateness · macro-F1 0.760 vs. 0.042 majority-class baseline on a nine-class NLP service · Spark LinearSVC training in ~3 minutes versus ~43 minutes for nonlinear RBF SVM with a substantial minority-recall tradeoff · 91.86% test accuracy across controlled CNN architecture experiments.
+**Selected results:** 100% citation-ID validity among returned answers on a reported 120-prompt RAG evaluation with 98.3% retrieval presence (legacy coverage metric) and 89.2% escalation appropriateness · macro-F1 0.781 on 14,870 later complaints never used in training (previous model: 0.738), for a nine-class NLP service · Spark LinearSVC training in ~3 minutes versus ~43 minutes for nonlinear RBF SVM with a substantial minority-recall tradeoff · 91.86% test accuracy across controlled CNN architecture experiments.
 
 ## Engineering focus
 - **AI / LLM Engineering:** RAG, hybrid retrieval, FAISS, citation grounding, safe escalation, Hugging Face Transformers, PEFT/LoRA/QLoRA, instruction tuning, sentence embeddings, NLP, and model evaluation
@@ -25,7 +25,7 @@ I combine hands-on AI/ML engineering with 20+ years across cybersecurity, intell
 | Repo | Engineering signal |
 |---|---|
 | [rag-capstone-qa](https://github.com/brandonwaltersai/rag-capstone-qa) | Retrieval-grounded QA with hybrid retrieval, hard citation validation, pre-generation safety escalation, structured human handoff, and reproducible evaluation — 100% citation-ID validity, 98.3% retrieval presence (historical evaluation), 89.2% escalation appropriateness, 2.00s mean / 3.01s p95 latency |
-| [ai-service-delivery](https://github.com/brandonwaltersai/ai-service-delivery) | Nine-class complaint-triage service on public CFPB data, served through FastAPI with Docker, tests, upstream-redacted source data, model governance, and low-confidence human review — macro-F1 0.760 vs. 0.042 baseline |
+| [ai-service-delivery](https://github.com/brandonwaltersai/ai-service-delivery) | Nine-class complaint-triage service on public CFPB data, served through FastAPI with Docker, tests, upstream-redacted source data, model governance, and low-confidence human review — macro-F1 0.781 on 14,870 later complaints never used in training, with calibration and missed targets documented |
 | [distributed-ml-svm-benchmark](https://github.com/brandonwaltersai/distributed-ml-svm-benchmark) | Spark MLlib LinearSVC versus nonlinear RBF SVM under class imbalance — ~3 min versus ~43 min training, exposing the tradeoff between distributed speed/raw accuracy and minority-class recall/balanced accuracy |
 | [zero-shot-reliability](https://github.com/brandonwaltersai/zero-shot-reliability) | CLIP zero-shot image classification, label-set sensitivity, confidence-gap/entropy analysis, and confident failure modes that simple threshold guardrails do not reliably catch |
 | [deep-learning-computer-vision](https://github.com/brandonwaltersai/deep-learning-computer-vision) | Controlled CNN architecture experiments plus a DCGAN trained from scratch on Fashion-MNIST — 91.86% best test accuracy with generated samples, loss curves, and limitations documented |
@@ -47,7 +47,7 @@ I combine hands-on AI/ML engineering with 20+ years across cybersecurity, intell
 
 - The RAG capstone metrics above are historical; citation-ID validity is not claim-level correctness, and retrieval presence is not retrieval relevance.
 - The Secure Document Intelligence extension is a local research reference, not a production-certified system. See its [model experiment and limitations](https://github.com/brandonwaltersai/rag-capstone-qa/blob/main/docs/document-intelligence-model-experiment.md).
-- The complaint-triage service is a local reference application; its confidence threshold is a historical heuristic, not a calibrated risk guarantee.
+- The complaint-triage service is a local reference application; its review threshold was set on training data to accept predictions at 90% accuracy and reached 89.8% on later complaints, so it is not a risk guarantee.
 - The distributed SVM results are historical comparisons of different model families; they do not establish a multi-node scaling advantage.
 
 ## Technical development
