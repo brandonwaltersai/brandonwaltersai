@@ -45,7 +45,24 @@ Still failing: calibration (error 0.18, limit 0.05) and payday loans (F1 0.48, l
 
 **zero-shot-reliability.** Work is in progress on engineering/selective-evaluation (PR 1). Its committed baseline was recalculated independently and is consistent. It still covers six images, so it supports failure examples, not accuracy claims.
 
+## Retraining, December 22, 2026
+**Pillar II service 2.0.0.** ai-service-delivery main at 58ee3b6; CI run 51241177261 passed 36 tests and both jobs. PRs 8, 9 and 10 are merged. The model type is unchanged; it now trains on 82,562 CFPB complaints from January to May 2026, and the review threshold is 0.71. The protocol was committed before training.
+
+| Measure on 14,870 June 2026 complaints | Target | Original model | Served model |
+|---|---:|---:|---:|
+| Macro F1 | 0.75 | 0.738 | 0.781 |
+| Calibration error | 0.05 or less | 0.175 | 0.031 |
+| Accuracy when accepted | 90% | 87.8% | 89.8% |
+| Weakest class F1 | 0.60 | 0.413 | 0.589 |
+| Sent to review | none set | 42.6% | 25.0% |
+
+Still narrowly missed: accuracy when accepted and the weakest class, credit reporting. Longer off-topic text is accepted more often than before. June and July are now used, so a further fair test needs a new data source.
+
+**zero-shot-reliability.** PR 1 is merged; main at 5f4648b, CI run 51230730017 passed 35 tests, including real CLIP inference against the committed baseline. It still covers six images only.
+
+**Release decision.** GO as a local reference service with human review. Production remains NO-GO.
+
 ## Next
-1. Decide whether to retrain Pillar II on earlier archive months. If so, set aside an unused month for the test before looking at any results.
-2. Review and decide zero-shot-reliability PR 1.
-3. Pillar I: check merged main and complete the bounded walkthrough.
+1. Pillar I: check merged main and complete the bounded walkthrough.
+2. Owner reproduction and explanation of the Pillar II and III results.
+3. Review all three pillars and stop; set priorities again before new work.
