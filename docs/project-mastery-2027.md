@@ -62,7 +62,16 @@ Still narrowly missed: accuracy when accepted and the weakest class, credit repo
 
 **Release decision.** GO as a local reference service with human review. Production remains NO-GO.
 
+## Pillar I, December 22, 2026
+**Bounded walkthrough delivered.** rag-capstone-qa main at 4577c3a; all five workflows passed, including run 51243334938 with the walkthrough test. PR 29 adds one command that checks eight retrieval and access control behaviors on the real service. A clean Python 3.12 install passed all 254 tests locally.
+
+The baseline above is out of date: PRs 12 to 28 were also merged after PR 11, and the 130 tests are now 254.
+
+**Known limit.** Default search matches any shared word, so "evidence found" does not mean the question was answered. The search is unchanged because the planned pilot depends on its settings. Production remains NO-GO: independent evaluation data, independent security review and representative workload tests do not exist.
+
+## Status of the plan
+The implementation deliverables for all three pillars are complete. No implementation workstream is active.
+
 ## Next
-1. Pillar I: check merged main and complete the bounded walkthrough.
-2. Owner reproduction and explanation of the Pillar II and III results.
-3. Review all three pillars and stop; set priorities again before new work.
+1. Owner reproduction: run the Pillar I walkthrough, answer its five questions, and explain the Pillar II and III results.
+2. Set priorities again before any new work.
